@@ -1,0 +1,79 @@
+[gd_scene load_steps=10 format=3 uid="uid://e6y3rnfwi055"]
+
+[ext_resource type="Script" path="res://scripts/game.gd" id="1_1452s"]
+[ext_resource type="Texture2D" uid="uid://djv3md10m8ldd" path="res://assets/fundo.png" id="1_bqehl"]
+[ext_resource type="Texture2D" uid="uid://bwlc04suygowf" path="res://assets/arvore.svg" id="2_h2cvj"]
+[ext_resource type="PackedScene" uid="uid://i6dytc6d83gq" path="res://scenes/player.tscn" id="3_uk3du"]
+[ext_resource type="PackedScene" uid="uid://cjchtbvlwhhvy" path="res://scenes/maca.tscn" id="4_5ekp8"]
+[ext_resource type="AudioStream" uid="uid://3p1j6njbmi52" path="res://assets/Kashido - Old MacDonald Had A Farm.mp3" id="6_x8l48"]
+[ext_resource type="AudioStream" uid="uid://58bx5ywkmmiv" path="res://assets/dead-8bit-41400.mp3" id="7_7k6vc"]
+[ext_resource type="AudioStream" uid="uid://b652ycttq0njr" path="res://assets/apple-munch-40169.mp3" id="7_l8b6l"]
+[ext_resource type="Texture2D" uid="uid://dypjbcgyxoinp" path="res://assets/caixa_vazia.png" id="9_rttj0"]
+
+[node name="game" type="Node2D"]
+script = ExtResource("1_1452s")
+maca_scene = ExtResource("4_5ekp8")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(578, 339)
+scale = Vector2(1.08273, 1.08273)
+texture = ExtResource("1_bqehl")
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+position = Vector2(351, 255)
+scale = Vector2(3.83549, 3.83549)
+texture = ExtResource("2_h2cvj")
+
+[node name="Sprite2D3" type="Sprite2D" parent="."]
+position = Vector2(663, 261)
+scale = Vector2(3.83549, 3.83549)
+texture = ExtResource("2_h2cvj")
+
+[node name="Sprite2D4" type="Sprite2D" parent="."]
+position = Vector2(980, 260)
+scale = Vector2(3.43436, 3.43436)
+texture = ExtResource("2_h2cvj")
+
+[node name="player" parent="." instance=ExtResource("3_uk3du")]
+position = Vector2(593, 535)
+speed = 400.0
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 2.0
+autostart = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_x8l48")
+volume_db = -10.0
+
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_7k6vc")
+volume_db = -10.0
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_l8b6l")
+
+[node name="Sprite2D5" type="Sprite2D" parent="."]
+position = Vector2(90, 88)
+scale = Vector2(0.1765, 0.1765)
+texture = ExtResource("9_rttj0")
+
+[node name="Score" type="Label" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 41.0
+offset_top = 91.0
+offset_right = 146.0
+offset_bottom = 144.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.764706, 0.666667, 0, 1)
+theme_override_font_sizes/font_size = 36
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="area_entered" from="player" to="." method="_on_player_area_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
